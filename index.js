@@ -1,15 +1,15 @@
 import SessionLoader from "./loaders/SessionLoader.js";
 import NotificationLoader from "./loaders/NotificationLoader.js";
 import HashtagLoader from "./loaders/HashtagLoader.js";
-import { redisClient } from "./config.js";
+import { redisClient, db } from "./config.js";
 import "dotenv/config";
 
 await redisClient.connect();
 
 const loaders = [
   new SessionLoader(redisClient),
-  new NotificationLoader(redisClient),
-  new HashtagLoader(redisClient),
+  new NotificationLoader(redisClient, db),
+  new HashtagLoader(redisClient, db),
 ];
 
 for (const loader of loaders) {
