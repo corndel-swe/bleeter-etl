@@ -5,8 +5,7 @@ working in the following order:
 
 ## 0. Check that Redis works
 
-Make sure you have run `redis-stack-server` in a terminal first. This ensures
-that Redis is running.
+Make sure you have run `redis-stack-server` in a terminal first or with Docker. This ensures that Redis is running.
 
 - [ ] Try storing and reading a simple key-value pair in Redis and see if it
       works.
@@ -15,19 +14,20 @@ that Redis is running.
 
 ## 1. User session data
 
-There is a CSV file in `sources` called `sessions`.
+There is a `loaders.SessionLoader` class with a half implemented `load` method. Your job is to finish implementing it. 
 
-- [ ] Read the CSV file using your preferred programming language
+It should read the CSV file in `sources` called `sessions`, convert it to JSON, and store it in Redis.
 
-- [ ] Transform each row as needed to prepare it for storage in Redis JSON.
-
-- [ ] Store the JSON representation in Redis
+- [ ] All CSV rows are processed (header skipped).
+- [ ] Each row becomes a session object with mapped fields.
+- [ ] A JSON document for each session is written to Redis under `session:<id>`.
+- [ ] Spot-check using `redis.get("session:<knownId>")` to ensure it returns the expected JSON.
 
 ## 2. Notification data
 
-There is a table in the `bleeter.sqlite` database called `notifications`.
+There is a table in the `bleeter.sqlite` database called `notifications`, update the `loaders.NotificationLoader.load()` method to do the following:
 
-- [ ] Extract the data from the table
+- [ ] Extract the data from the table, there is a `db.SqliteDB` class to help connect.
 
 - [ ] Transform each row as needed to prepare it for storage in Redis JSON.
 
@@ -35,16 +35,16 @@ There is a table in the `bleeter.sqlite` database called `notifications`.
 
 **Optional extension**
 
-There are two different types of notification: comments and likes. Make an index
+- [ ] There are two different types of notification: comments and likes. Make an index
 for each type of notification to speed up searching and querying.
 
 ## 3. Hashtags
 
-There is a `bleets_archive.txt` file in the `sources` folder.
+There is a `bleets_archive.txt` file in the `sources` folder, pdate the `loaders.HashtagLoader.load()` method to do the following:
 
 - [ ] Read the file using your preferred programming language
 
-- [ ] Count the occurences of each hashtag
+- [ ] Count the occurrences of each hashtag
 
 - [ ] Store the count for each hashtag as a key value pair in Redis, e.g.
       `hashtag:winning : 73`
